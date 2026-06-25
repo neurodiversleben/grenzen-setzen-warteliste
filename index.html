@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grenzen setzen ohne schlechtes Gewissen – Warteliste | neurodiversleben</title>
+<meta name="description" content="Ein Workbook- und Audio-Bundle für neurodivergente Menschen, die ständig Ja sagen, obwohl sie Nein meinen. Trag dich auf die Warteliste ein.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --lila:#5B16D6;
+    --limette:#C4F000;
+    --anthrazit:#2B2B33;
+    --offwhite:#FAF9F5;
+    --lila-soft:#ede6fb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Epilogue',sans-serif;
+    background:var(--offwhite);
+    color:var(--anthrazit);
+    line-height:1.6;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Syne',sans-serif;line-height:1.15;letter-spacing:-.02em}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+  /* HERO */
+  .hero{
+    background:var(--lila);
+    color:var(--offwhite);
+    padding:88px 0 76px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-90px;top:-90px;
+    width:300px;height:300px;
+    background:var(--limette);
+    border-radius:50%;
+    opacity:.16;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--limette);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,54px);
+    font-weight:800;
+    margin-bottom:22px;
+  }
+  .hero .sub{
+    font-size:clamp(17px,2.4vw,21px);
+    max-width:600px;
+    opacity:.94;
+    margin-bottom:34px;
+  }
+  .trust{
+    font-size:15px;
+    opacity:.82;
+    font-style:italic;
+    border-left:3px solid var(--limette);
+    padding-left:14px;
+    max-width:520px;
+  }
+
+  /* SECTIONS */
+  section{padding:64px 0}
+  .problem h2,.mod h2,.forwho h2,.about h2,.signup h2,.faq h2{
+    font-size:clamp(26px,4vw,38px);
+    font-weight:700;
+    margin-bottom:26px;
+  }
+  .problem p{font-size:19px;margin-bottom:18px}
+  .problem .pull{
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:clamp(21px,3vw,27px);
+    color:var(--lila);
+    line-height:1.3;
+    margin:30px 0 6px;
+  }
+
+  /* MODULE / INHALTE */
+  .mod{background:var(--lila-soft)}
+  .lead-in{font-size:18px;margin-bottom:34px;max-width:620px}
+  .items{display:grid;gap:18px}
+  .item{
+    background:var(--offwhite);
+    border-radius:14px;
+    padding:24px 26px;
+    border:1px solid #e6def7;
+  }
+  .item h3{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:8px;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+  }
+  .item h3 .tag{
+    font-family:'Epilogue',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--lila);
+    background:var(--limette);
+    padding:3px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .item p{font-size:16px;color:#4a4a55}
+
+  /* FÜR WEN */
+  .forwho ul{list-style:none;display:grid;gap:14px;margin-top:8px}
+  .forwho li{
+    padding-left:32px;
+    position:relative;
+    font-size:18px;
+  }
+  .forwho li::before{
+    content:"→";
+    position:absolute;left:0;top:0;
+    color:var(--lila);
+    font-weight:700;
+  }
+
+  /* ABOUT */
+  .about{background:var(--anthrazit);color:var(--offwhite)}
+  .about h2{color:var(--offwhite)}
+  .about p{font-size:18px;margin-bottom:16px;opacity:.92}
+  .about .kicker{color:var(--limette);font-weight:600}
+
+  /* SIGNUP */
+  .signup{background:var(--limette);text-align:center}
+  .signup h2{font-size:clamp(28px,4.5vw,40px)}
+  .signup .sig-sub{font-size:18px;max-width:540px;margin:0 auto 30px;color:#33360a}
+  .form-card{
+    background:var(--offwhite);
+    max-width:440px;
+    margin:0 auto;
+    padding:34px 30px;
+    border-radius:18px;
+    box-shadow:0 18px 50px rgba(43,43,51,.16);
+  }
+  .form-note{font-size:14px;color:#6a6a73;margin-top:16px}
+
+  /* MailerLite form restyle to brand */
+  #mlb2-43051787.ml-form-embedContainer .ml-form-embedWrapper{background:transparent!important}
+  #mlb2-43051787 .ml-form-embedBody{padding:0!important}
+  #mlb2-43051787 .ml-form-fieldRow input{
+    border-radius:10px!important;
+    border:1.5px solid #d8cef0!important;
+    padding:14px 14px!important;
+    font-family:'Epilogue',sans-serif!important;
+    font-size:16px!important;
+  }
+  #mlb2-43051787 .ml-form-fieldRow input:focus{
+    outline:none!important;
+    border-color:var(--lila)!important;
+  }
+  #mlb2-43051787 .ml-form-embedSubmit button,
+  #mlb2-43051787 .ml-form-embedSubmit button.primary{
+    background:var(--lila)!important;
+    border-radius:10px!important;
+    font-family:'Syne',sans-serif!important;
+    font-weight:700!important;
+    font-size:17px!important;
+    padding:15px!important;
+    transition:background .15s;
+  }
+  #mlb2-43051787 .ml-form-embedSubmit button:hover{background:#4a11ad!important}
+  #mlb2-43051787 .ml-form-successContent h4{font-family:'Syne',sans-serif!important;color:var(--lila)!important}
+
+  /* FAQ */
+  .faq details{
+    border-bottom:1px solid #e0d8ef;
+    padding:20px 0;
+  }
+  .faq summary{
+    font-family:'Syne',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--lila);font-size:24px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin-top:14px;font-size:16px;color:#4a4a55}
+
+  footer{
+    background:var(--anthrazit);
+    color:var(--offwhite);
+    text-align:center;
+    padding:36px 0;
+    font-size:14px;
+    opacity:.9;
+  }
+  footer a{color:var(--limette)}
+
+  /* CONSENT BANNER */
+  #nl-consent{
+    position:fixed;left:0;right:0;bottom:0;
+    background:var(--anthrazit);
+    color:var(--offwhite);
+    padding:18px 20px;
+    display:none;
+    z-index:9999;
+    box-shadow:0 -6px 24px rgba(0,0,0,.22);
+  }
+  #nl-consent .cwrap{
+    max-width:900px;margin:0 auto;
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center;
+  }
+  #nl-consent p{font-size:14px;flex:1 1 340px;line-height:1.5}
+  #nl-consent a{color:var(--limette);text-decoration:underline}
+  #nl-consent .btns{display:flex;gap:10px;flex:0 0 auto}
+  #nl-consent button{
+    font-family:'Syne',sans-serif;font-weight:700;font-size:14px;
+    border:none;border-radius:8px;padding:11px 20px;cursor:pointer;
+  }
+  .c-accept{background:var(--limette);color:var(--anthrazit)}
+  .c-decline{background:transparent;color:var(--offwhite);border:1.5px solid #5a5a66!important}
+
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Warteliste · bald verfügbar</span>
+    <h1>Nein sagen, ohne dich danach drei Tage schlecht zu fühlen.</h1>
+    <p class="sub">Ein Workbook- und Audio-Bundle für neurodivergente Menschen – und alle, die sich darin wiedererkennen –, die ständig Ja sagen, obwohl sie Nein meinen, und sich danach fragen, warum sie sich selbst immer hintenanstellen.</p>
+    <p class="trust">Von einer late-diagnosed AuDHS-Person, die das mit dem schlechten Gewissen ziemlich gut kennt.</p>
+  </div>
+</header>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Du kennst das Nein. Du sagst nur das Ja.</h2>
+    <p>Jemand fragt dich etwas. Du spürst sofort, dass die Antwort eigentlich Nein ist – im Körper, ganz klar. Und dann hörst du dich Ja sagen.</p>
+    <p>Danach kommt die Schleife: das schlechte Gewissen, das Grübeln, das Gefühl, du hättest dich mal wieder selbst überfahren. Bis zum nächsten Mal.</p>
+    <p class="pull">Das ist kein Charakterfehler. Das ist ein antrainiertes Muster.</p>
+    <p>Wer früh gelernt hat, dass er am liebenswertesten ist, wenn er wenig braucht und viel gibt, für den fühlt sich eine Grenze nicht wie Selbstschutz an – sondern wie etwas Verbotenes. Genau da setzt dieses Bundle an: nicht beim „du musst nur selbstbewusster sein", sondern beim Muster darunter.</p>
+  </div>
+</section>
+
+<section class="mod">
+  <div class="wrap">
+    <h2>Was drin sein wird</h2>
+    <p class="lead-in">Ein Workbook zum Verstehen und Durcharbeiten – plus kurze Audios, die nicht im Kopf bleiben, sondern im Nervensystem ankommen. Genau für die Momente, in denen Denken allein nicht reicht.</p>
+    <div class="items">
+      <div class="item">
+        <h3>Das Workbook <span class="tag">Verstehen &amp; üben</span></h3>
+        <p>Warum dein Nein im Hals stecken bleibt, woher die Schuld-Schleife kommt – und konkrete Übungen, um Grenzen zu formulieren, ohne dich tagelang dafür zu rechtfertigen.</p>
+      </div>
+      <div class="item">
+        <h3>Reset vor dem Gespräch <span class="tag">Audio</span></h3>
+        <p>Ein kurzes Nervensystem-Reset für den Moment, bevor du in eine Situation gehst, in der du dich sonst klein machst.</p>
+      </div>
+      <div class="item">
+        <h3>Das Schuldgefühl entschlüsseln <span class="tag">Audio</span></h3>
+        <p>Was das schlechte Gewissen dir eigentlich sagen will – und warum es fast nie recht hat.</p>
+      </div>
+      <div class="item">
+        <h3>Nach dem Nein <span class="tag">Audio</span></h3>
+        <p>Zum Stabilisieren in den Stunden danach, wenn der Reflex hochkommt, alles wieder zurückzunehmen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="forwho">
+  <div class="wrap">
+    <h2>Für dich, wenn …</h2>
+    <ul>
+      <li>du oft Ja sagst und es im selben Moment schon bereust.</li>
+      <li>dich ein Nein tagelang verfolgt, obwohl es richtig war.</li>
+      <li>du das Gefühl kennst, dich für deine Bedürfnisse entschuldigen zu müssen.</li>
+      <li>dir „sei einfach selbstbewusster" noch nie geholfen hat – weil es das Muster darunter nicht berührt.</li>
+      <li>du Werkzeuge willst, die auch dann greifen, wenn dein Kopf längst dicht ist.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2>Warum ich das mache</h2>
+    <p class="kicker">Ich war jahrelang absolute Ja-Sagerin.</p>
+    <p>Ich habe funktioniert, mich angepasst, es allen recht gemacht – und bin damit ziemlich gründlich ausgebrannt. Erst mit meiner Diagnose (Autismus und ADHS, mit 35) habe ich verstanden, dass das kein fehlendes Rückgrat war, sondern ein Nervensystem und eine Sozialisierung, die mir das Neinsagen systematisch abtrainiert haben.</p>
+    <p>Dieses Bundle ist das, was ich damals gebraucht hätte: kein Pep-Talk, sondern konkrete Werkzeuge – zum Verstehen und zum Spüren.</p>
+  </div>
+</section>
+
+<section class="signup" id="warteliste">
+  <div class="wrap">
+    <h2>Trag dich auf die Warteliste ein</h2>
+    <p class="sig-sub">Es ist noch in Arbeit. Wenn du auf der Warteliste bist, erfährst du als Erste, wenn es so weit ist – und bekommst die beste Kondition zum Start.</p>
+    <div class="form-card">
+
+      <!-- ====== MAILERLITE FORM ====== -->
+      <div id="mlb2-43051787" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-43051787">
+        <div class="ml-form-align-center">
+          <div class="ml-form-embedWrapper embedForm">
+            <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+              <div class="ml-form-embedContent" style="margin-bottom:0px;"></div>
+              <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2344410/forms/191263400445085367/subscribe" data-code="" method="post" target="_blank" onsubmit="nlLeadEvent()">
+                <div class="ml-form-formContent">
+                  <div class="ml-form-fieldRow ml-last-item">
+                    <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                      <input aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Deine E-Mail-Adresse" autocomplete="email">
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" name="ml-submit" value="1">
+                <div class="ml-form-embedSubmit">
+                  <button type="submit" class="primary">Auf die Warteliste 💜</button>
+                  <button disabled="disabled" style="display:none;" type="button" class="loading">
+                    <div class="ml-form-embedSubmitLoad"></div>
+                    <span class="sr-only">Lädt…</span>
+                  </button>
+                </div>
+                <input type="hidden" name="anticsrf" value="true">
+              </form>
+            </div>
+            <div class="ml-form-successBody row-success" style="display:none">
+              <div class="ml-form-successContent">
+                <h4>Du bist dabei!</h4>
+                <p>Ich melde mich, sobald es so weit ist. 💜</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ====== /MAILERLITE FORM ====== -->
+
+      <p class="form-note">Kein Spam. Nur eine Nachricht, wenn es los geht. Abmeldung jederzeit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Häufige Fragen</h2>
+    <details>
+      <summary>Was kostet es?</summary>
+      <p>Der Preis steht noch nicht endgültig fest. Auf der Warteliste bekommst du das beste Angebot zum Start – das ist mit ein Grund, warum sich das Eintragen lohnt.</p>
+    </details>
+    <details>
+      <summary>Wann erscheint es?</summary>
+      <p>Es ist gerade in Arbeit. Einen festen Termin gibt es noch nicht – aber die Warteliste erfährt es zuerst.</p>
+    </details>
+    <details>
+      <summary>Ist das nur für diagnostizierte Menschen?</summary>
+      <p>Nein. Es richtet sich an neurodivergente Menschen und alle, die sich in dem Muster wiedererkennen – ob mit Diagnose, in Abklärung oder einfach mit dem Gefühl, dass das hier gemeint ist.</p>
+    </details>
+    <details>
+      <summary>Warum Audios und nicht nur ein PDF?</summary>
+      <p>Weil Grenzen setzen selten ein Kopf-Problem ist. In dem Moment, in dem es zählt, ist Denken oft nicht abrufbar. Die Audios sind dafür gemacht, dein Nervensystem zu erreichen, nicht nur dein Verständnis.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>neurodiversleben · anders verdrahtet, nicht kaputt<br>
+    <a href="#warteliste">Zur Warteliste</a></p>
+  </div>
+</footer>
+
+<!-- CONSENT BANNER -->
+<div id="nl-consent">
+  <div class="cwrap">
+    <p>Diese Seite nutzt den Meta-Pixel, um die Reichweite meiner Inhalte zu messen. Er wird nur geladen, wenn du zustimmst. Mehr in der <a href="#">Datenschutzerklärung</a>.</p>
+    <div class="btns">
+      <button class="c-decline" onclick="nlConsentDecline()">Ablehnen</button>
+      <button class="c-accept" onclick="nlConsentAccept()">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- MailerLite scripts -->
+<script>
+  function ml_webform_success_43051787(){
+    var $=ml_jQuery||jQuery;
+    $('.ml-subscribe-form-43051787 .row-success').show();
+    $('.ml-subscribe-form-43051787 .row-form').hide();
+  }
+</script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+<script>
+  fetch("https://assets.mailerlite.com/jsonp/2344410/forms/191263400445085367/takel");
+</script>
+
+<!-- ===== CONSENT-GATED META PIXEL ===== -->
+<script>
+  window.__nlConsent = false;
+  var NL_CONSENT_KEY = 'nl_pixel_consent';
+
+  function nlLoadPixel(){
+    if(window.__nlPixelLoaded) return;
+    window.__nlPixelLoaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1850603119282068');
+    fbq('track','PageView');
+  }
+
+  function nlConsentAccept(){
+    localStorage.setItem(NL_CONSENT_KEY,'granted');
+    window.__nlConsent = true;
+    document.getElementById('nl-consent').style.display='none';
+    nlLoadPixel();
+  }
+  function nlConsentDecline(){
+    localStorage.setItem(NL_CONSENT_KEY,'denied');
+    window.__nlConsent = false;
+    document.getElementById('nl-consent').style.display='none';
+  }
+
+  // Lead-Event beim Eintragen – nur mit Consent
+  function nlLeadEvent(){
+    if(window.__nlConsent === true && window.fbq){
+      fbq('track','Lead');
+    }
+  }
+
+  // Beim Laden: gespeicherten Consent prüfen
+  (function(){
+    var stored = localStorage.getItem(NL_CONSENT_KEY);
+    if(stored === 'granted'){
+      window.__nlConsent = true;
+      nlLoadPixel();
+    } else if(stored === 'denied'){
+      window.__nlConsent = false;
+    } else {
+      document.getElementById('nl-consent').style.display='block';
+    }
+  })();
+</script>
+</body>
+</html>
